@@ -1,0 +1,39 @@
+{
+  "name": "@tapisvert/holdem",
+  "version": "0.1.0",
+  "description": "Texas hold'em with a private hand on each phone, on the tapis engine",
+  "license": "MIT",
+  "type": "module",
+  "main": "dist/src/game.js",
+  "bin": {
+    "holdem": "dist/src/cli.js"
+  },
+  "files": [
+    "dist/src",
+    "src"
+  ],
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "build": "tsc -p .",
+    "check": "tsc -p . --noEmit",
+    "test": "node --test test/*.test.ts",
+    "test:browser": "node --test test/browser/*.test.ts",
+    "prepare": "tsc -p .",
+    "prestart": "tsc -p .",
+    "start": "node dist/src/cli.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/tapisvert/holdem.git"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "playwright": "^1.66.1",
+    "typescript": "^5.8.0"
+  },
+  "dependencies": {
+    "@tapisvert/tapis": "git+https://github.com/tapisvert/tapis.git"
+  }
+}
