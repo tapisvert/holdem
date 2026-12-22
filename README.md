@@ -36,6 +36,8 @@ players tap "End game" after a hand; once all have, the biggest stack wins.
   bet. Twice in a row and you sit out until you tap "I am back".
 - A phone that locks or loses the wifi gets its seat and its cards back when
   the page is opened again.
+- If the computer is stopped in the middle, `npm start` goes on with the same
+  hand. `npm start -- --new` does not.
 - "How to play" in the menu has the rules in short and the ranking of hands.
 - Tap your cards to turn them face down while somebody looks over your
   shoulder.
