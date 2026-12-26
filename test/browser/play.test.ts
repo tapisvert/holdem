@@ -117,7 +117,8 @@ test('a hand among three phones: private cards, a bet, a phone killed and back m
     const winner = g.state().players.findIndex((q) => q.won);
     await g.tablet.waitForSelector('.he-seat.won');
     assert.deepEqual(await faces(g.tablet, `.he-seat[data-seat="${winner}"]`), g.state().cards[winner]);
-    await g.phones[winner].waitForSelector('text=/You win \\d+ with/');
+    // A split pot reads "You and Bob split 140" instead.
+    await g.phones[winner].waitForSelector('text=/You win \\d+ with|You.* split \\d+/');
     for (const q of g.phones) await q.tap('text=Next hand');
     await g.phones[0].waitForSelector('text=Hand 2');
   } finally {
